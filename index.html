@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Radisson Blu Hotel, Yerevan</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'radisson-blue': '#005b9b',
+                        'radisson-dark': '#1c1c1c',
+                        'radisson-gray': '#f4f5f6',
+                        'nfc-go-teal': '#00a19a',
+                        'tripadvisor-green': '#34e0a1',
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: #001a2c; /* Темный базовый цвет для глубины */
+            touch-action: manipulation;
+            overflow: hidden;
+        }
+
+        body {
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Анимированный красивый фон */
+        .bg-gradient-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #001a2c 0%, #003d66 50%, #005b9b 100%);
+            z-index: -1;
+        }
+
+        .bg-gradient-mesh::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(0, 161, 154, 0.15) 0%, transparent 50%);
+            animation: rotateMesh 20s linear infinite;
+        }
+
+        @keyframes rotateMesh {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Эффект стекла для контента */
+        .glass-container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 2rem;
+        }
+
+        .btn-tap {
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .btn-tap:active {
+            transform: scale(0.96);
+            box-shadow: none;
+        }
+        
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-radisson-dark antialiased">
+
+    <!-- Красивый анимированный фон -->
+    <div class="bg-gradient-mesh"></div>
+
+    <!-- Основной контейнер с эффектом стекла -->
+    <main class="w-[92%] max-w-[400px] h-[92dvh] glass-container flex flex-col px-5 py-6 z-10 relative shadow-2xl">
+        
+        <header class="flex flex-col items-center justify-center flex-shrink-0 mb-4">
+            <div class="w-16 h-16 bg-radisson-dark text-white rounded-2xl flex items-center justify-center mb-3 shadow-xl">
+                <i class="fa-solid fa-hotel text-2xl"></i>
+            </div>
+            <h1 class="text-xl font-bold tracking-[0.2em] uppercase text-radisson-dark text-center leading-tight">
+                Radisson
+            </h1>
+            <h2 class="text-xs font-semibold tracking-[0.15em] uppercase text-radisson-blue text-center mt-1">
+                Blu Hotel, Yerevan
+            </h2>
+        </header>
+
+        <nav class="flex-grow flex flex-col justify-center gap-2.5 w-full">
+            
+            <!-- Кнопка бронирования -->
+            <a href="https://www.radissonhotels.com/en-us/?facilitator=SCOMMERCE&csref=soc_fb_cr_rh_en_cl_fbbooknowbutton" 
+               target="_blank" rel="noopener noreferrer"
+               class="btn-tap w-full bg-radisson-blue text-white py-3.5 px-4 rounded-xl shadow-lg flex items-center justify-center gap-3 font-bold text-base text-center">
+                <i class="fa-solid fa-calendar-check"></i>
+                Забронировать номер
+            </a>
+
+            <!-- Официальный сайт -->
+            <a href="https://www.radissonhotels.com/ru-ru/" 
+               target="_blank" rel="noopener noreferrer"
+               class="btn-tap w-full bg-white/50 text-radisson-dark py-3 px-4 rounded-xl border border-white/40 flex items-center justify-center gap-3 font-semibold text-sm shadow-sm">
+                <i class="fa-solid fa-globe text-radisson-blue"></i>
+                Официальный сайт
+            </a>
+
+            <!-- Кнопка Отзыва -->
+            <a href="https://www.tripadvisor.ru/UserReviewEdit-g293932-d10518419-Radisson_Blu_Hotel_Yerevan-Yerevan.html" 
+               target="_blank" rel="noopener noreferrer"
+               class="btn-tap w-full bg-white/50 text-radisson-dark py-3 px-4 rounded-xl border border-white/40 flex items-center justify-center gap-3 font-semibold text-sm shadow-sm">
+                <i class="fa-solid fa-star text-tripadvisor-green"></i>
+                Оставить отзыв
+            </a>
+
+            <!-- Презентация NFC Go -->
+            <a href="https://drive.google.com/file/d/1oNPr2FSmrBcO06jKy4g5j8QT3KCi4CEs/view?usp=sharing" 
+               target="_blank" rel="noopener noreferrer"
+               class="btn-tap w-full bg-white text-nfc-go-teal py-3 px-4 rounded-xl border-2 border-nfc-go-teal flex items-center justify-center gap-3 font-bold text-sm shadow-sm">
+                <i class="fa-solid fa-file-pdf"></i>
+                NFC Go Presentation
+            </a>
+
+            <!-- Меню ресторана -->
+            <a href="https://www.radissonhotels.com/ru-ru/restaurants" 
+               target="_blank" rel="noopener noreferrer"
+               class="btn-tap w-full bg-white/50 text-radisson-dark py-3 px-4 rounded-xl border border-white/40 flex items-center justify-center gap-3 font-semibold text-sm shadow-sm">
+                <i class="fa-solid fa-utensils text-radisson-blue"></i>
+                Меню ресторана
+            </a>
+
+            <!-- Телефон -->
+            <a href="tel:+37410219900" 
+               class="btn-tap w-full bg-white/50 text-radisson-dark py-3 px-4 rounded-xl border border-white/40 flex items-center justify-center gap-3 font-semibold text-sm shadow-sm">
+                <i class="fa-solid fa-phone text-radisson-blue"></i>
+                +374 (10) 219900
+            </a>
+
+            <div class="grid grid-cols-2 gap-3 w-full mt-1">
+                <a href="https://www.booking.com/hotel/am/radisson-blu-hotel-yerevan.ru.html" 
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-tap bg-white/80 text-radisson-dark py-2.5 px-2 rounded-xl shadow-sm border border-white/50 flex flex-col items-center justify-center gap-1">
+                    <span class="font-bold text-[#003580] text-xs italic tracking-tight">Booking.com</span>
+                </a>
+                <a href="https://www.tripadvisor.ru/Hotel_Review-g293932-d10518419-Reviews-Radisson_Blu_Hotel_Yerevan-Yerevan.html" 
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-tap bg-white/80 text-radisson-dark py-2.5 px-2 rounded-xl shadow-sm border border-white/50 flex flex-col items-center justify-center gap-1 text-center">
+                    <span class="font-bold text-[#34e0a1] text-[9px] uppercase tracking-tighter"><span class="text-black">Trip</span>advisor</span>
+                </a>
+            </div>
+
+        </nav>
+
+        <footer class="flex-shrink-0 mt-4 pt-4 border-t border-black/10 w-full">
+            <div class="flex justify-center gap-6">
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/RadissonHotels/" target="_blank" rel="noopener noreferrer" class="btn-tap w-12 h-12 rounded-2xl bg-white shadow-md flex items-center justify-center">
+                    <i class="fa-brands fa-instagram text-2xl text-[#E1306C]"></i>
+                </a>
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/RadissonHotels/" target="_blank" rel="noopener noreferrer" class="btn-tap w-12 h-12 rounded-2xl bg-white shadow-md flex items-center justify-center">
+                    <i class="fa-brands fa-facebook-f text-xl text-[#1877F2]"></i>
+                </a>
+                <!-- Twitter (X) -->
+                <a href="https://x.com/radissonhotels" target="_blank" rel="noopener noreferrer" class="btn-tap w-12 h-12 rounded-2xl bg-white shadow-md flex items-center justify-center">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                    </svg>
+                </a>
+            </div>
+        </footer>
+
+    </main>
+
+</body>
+</html>
